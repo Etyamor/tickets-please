@@ -32,6 +32,10 @@ class TicketController extends ApiController
     {
         try {
             $user = User::findOrFail($request->input('data.relationships.author.data.id'));
+
+            $this->isAble('store', null);
+
+            // TODO create ticket
         } catch (ModelNotFoundException $e) {
             return $this->ok('User not found', [
                 'error' => 'User with the given ID does not exist.',
@@ -82,6 +86,9 @@ class TicketController extends ApiController
     {
         try {
             $ticket = Ticket::findOrFail($ticket_id);
+
+            $this->isAble('replace', $ticket);
+
             $ticket->update($request->mappedAttribute());
             return new TicketResource($ticket);
         } catch (ModelNotFoundException $e) {
@@ -96,6 +103,9 @@ class TicketController extends ApiController
     {
         try {
             $ticket = Ticket::findOrFail($ticket_id);
+
+            $this->isAble('delete', $ticket);
+
             $ticket->delete();
 
             return $this->ok('Ticket deleted successfully');

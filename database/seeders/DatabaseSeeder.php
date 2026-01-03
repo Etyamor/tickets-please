@@ -23,9 +23,16 @@ class DatabaseSeeder extends Seeder
             ->recycle($users)
             ->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::create([
+            'email' => 'manager@gmail.com',
+            'password' => bcrypt('password'),
+            'name' => 'Manager User',
+            'is_manager' => true,
         ]);
+
+//        User::factory()->create([
+//            'name' => 'Test User',
+//            'email' => 'test@example.com',
+//        ]);
     }
 }
