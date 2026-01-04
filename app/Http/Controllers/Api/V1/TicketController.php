@@ -8,7 +8,6 @@ use App\Http\Requests\Api\V1\StoreTicketRequest;
 use App\Http\Requests\Api\V1\UpdateTicketRequest;
 use App\Http\Resources\V1\TicketResource;
 use App\Models\Ticket;
-use App\Models\User;
 use App\Policies\V1\TicketPolicy;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -36,8 +35,6 @@ class TicketController extends ApiController
         } catch (AuthorizationException $e) {
             return $this->error('You are not authorized to create this ticket', 401);
         }
-
-        return new TicketResource(Ticket::create($request->mappedAttribute()));
     }
 
     /**
