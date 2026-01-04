@@ -31,15 +31,10 @@ class TicketController extends ApiController
     public function store(StoreTicketRequest $request)
     {
         try {
-            $user = User::findOrFail($request->input('data.relationships.author.data.id'));
-
-            $this->isAble('store', null);
-
-            // TODO create ticket
-        } catch (ModelNotFoundException $e) {
-            return $this->ok('User not found', [
-                'error' => 'User with the given ID does not exist.',
-            ]);
+            $this->isAble('store', Ticket::class);
+            return new TicketResource(Ticket::create($request->mappedAttribute()));
+        } catch (AuthorizationException $e) {
+            return $this->error('You are not authorized to create this ticket', 401);
         }
 
         return new TicketResource(Ticket::create($request->mappedAttribute()));
